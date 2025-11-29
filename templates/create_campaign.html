@@ -1,0 +1,13 @@
+﻿{% extends "base.html" %}
+{% block title %} - Create campaign{% endblock %}
+{% block content %}
+<h2>Create Campaign</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.title.label }}<br>{{ form.title() }}</p>
+    <p>{{ form.destination.label }}<br>{{ form.destination() }}</p>
+    <p>{{ form.budget.label }}<br>{{ form.budget() }}</p>
+    <p>{{ form.description.label }}<br>{{ form.description(rows=5, cols=50) }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

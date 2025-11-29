@@ -1,0 +1,45 @@
+body{
+    background-color: lightblue;
+    margin: 0px;
+    padding:0px;
+}
+header{
+    background-color:blue;
+    margin-bottom:0px;
+    margin-right:0px;
+    margin-left:0px;
+    margin-top: -18px;
+    padding:20px;
+}
+header h2{
+    margin-top: 0px;
+}
+nav{
+    text-align:center;
+}
+h1{
+    text-align:center;
+}
+h2{
+    text-align: center;
+}
+p{
+    margin-right: 15px;
+    margin-left: 15px;
+}
+.button-link{
+    padding: 1px 6px;
+    margin-right: 5px;
+    border: 1px outset black;
+    border-radius: 3px;
+    color: black;
+    background-color: white;
+    text-align: center;
+}
+a, u {
+  text-decoration: none;
+}
+input{
+    margin-left:15px;
+    margin-right:15px;
+}

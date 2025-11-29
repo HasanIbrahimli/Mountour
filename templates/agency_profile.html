@@ -1,0 +1,33 @@
+﻿{% extends "base.html" %}
+{% block title %} - Profile{% endblock %}
+{% block content %}
+<h2>Agency Profile</h2>
+<p>Name: {{ profile.company_name }}</p>
+<p>Country: {{ profile.country }}</p>
+<p>Website: {{ profile.website }}</p>
+<a href="/edit_profile" style="margin-left:15px;">Edit Profile</a>
+<br><br>
+<a href="/create_campaign" style="margin-left:15px;">Create New Campaign</a> | <a href="/campaigns/manage">Manage Campaigns</a><br>
+<button id="deleteAccountBtn" class="btn btn-danger" style="margin: 15px;">Delete Account</button>
+
+<script>
+document.getElementById("deleteAccountBtn").addEventListener("click", function () {
+    const confirmed = confirm("Are you sure you want to permanently delete your account?");
+    if (confirmed) {
+        fetch("/delete-account", {
+            method: "POST",
+            credentials: "include"
+        })
+        .then(res => {
+            if (res.ok) {
+                alert("Your account has been deleted.");
+                window.location.href = "/";
+            } else {
+                alert("Error deleting account.");
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}

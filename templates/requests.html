@@ -1,0 +1,40 @@
+﻿{% extends "base.html" %}
+{% block title %} - Requests{% endblock %}
+{% block content %}
+<h2>Requests</h2>
+
+<h3 style="margin-left:15px;">Incoming</h3>
+{% if incoming %}
+  {% for r in incoming %}
+    <div class="card">
+      <p><strong>From:</strong> {{ r.sender.email }} {% if r.campaign %} (Campaign: {{ r.campaign.title }}){% endif %}</p>
+      <p>{{ r.message }}</p>
+      <p><strong>Status:</strong> {{ r.status }}</p>
+      {% if r.status == "pending" %}
+        <form method="POST" action="{{ url_for('update_request', req_id=r.id, action='accept') }}" style="display:inline">
+          <button type="submit">Accept</button>
+        </form>
+        <form method="POST" action="{{ url_for('update_request', req_id=r.id, action='decline') }}" style="display:inline">
+          <button type="submit">Decline</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No incoming requests.</p>
+{% endif %}
+
+<hr>
+<h3 style="margin-left:15px;">Outgoing</h3>
+{% if outgoing %}
+  {% for r in outgoing %}
+    <div class="card">
+      <p><strong>To:</strong> {{ r.receiver.email }} {% if r.campaign %} (Campaign: {{ r.campaign.title }}){% endif %}</p>
+      <p>{{ r.message }}</p>
+      <p><strong>Status:</strong> {{ r.status }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No outgoing requests.</p>
+{% endif %}
+{% endblock %}

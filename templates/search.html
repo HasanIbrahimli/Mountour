@@ -1,0 +1,35 @@
+﻿{% extends "base.html" %}
+{% block title %} - Search{% endblock %}
+{% block content %}
+<h2>Search</h2>
+<form method="POST">
+    <input type="text" name="keyword" placeholder="Search..." size="40">
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+<h3>Results:</h3>
+{% for item in results %}
+<div class="card">
+    {% if current_user.account_type == "influencer" %}
+        <h4>{{ item.title }}</h4>
+        <p><strong>Destination:</strong> {{ item.destination }}</p>
+        <p>{{ item.description }}</p>
+        <form method="POST" action="/send_request/{{ item.agency.user_id }}">
+            <input type="hidden" name="campaign_id" value="{{ item.id }}">
+            <textarea name="message" placeholder="Message..." rows="3" cols="50"></textarea><br>
+            <button>Send Request</button>
+        </form>
+    {% else %}
+        <h4>{{ item.name }}</h4>
+        <p>{{ item.niche }}</p>
+        <p>{{ item.audience_size }}</p>
+        <form method="POST" action="/send_request/{{ item.user_id }}">
+            <textarea name="message" rows="3" cols="50"></textarea><br>
+            <button>Send Request</button>
+        </form>
+    {% endif %}
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

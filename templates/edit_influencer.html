@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+{% block title %} - Edit profile{% endblock %}
+{% block content %}
+<h2>Edit Influencer Profile</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.name.label }}<br>{{ form.name() }}</p>
+    <p>{{ form.niche.label }}<br>{{ form.niche() }}</p>
+    <p>{{ form.audience_size.label }}<br>{{ form.audience_size() }}</p>
+    <p>{{ form.languages.label }}<br>{{ form.languages() }}</p>
+    <p>{{ form.interests.label }}<br>{{ form.interests() }}</p>
+    <p>{{ form.social_links.label }}<br>{{ form.social_links() }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

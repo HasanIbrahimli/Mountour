@@ -1,0 +1,12 @@
+﻿{% extends "base.html" %}
+{% block title %} - Edit profile{% endblock %}
+{% block content %}
+<h2>Edit Agency Profile</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.company_name.label }}<br>{{ form.company_name() }}</p>
+    <p>{{ form.country.label }}<br>{{ form.country() }}</p>
+    <p>{{ form.website.label }}<br>{{ form.website() }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

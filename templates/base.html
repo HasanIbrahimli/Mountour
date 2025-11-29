@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A website to facilitate collaborations between travel agencies and influencers.">
+    <meta name="author" content="Turfluence">
+    <meta name ="keywords" content="tour, tourism, travel, trip , , mountain, influencer, blogger, travelog, social media, sponsorship, advertisement">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <title>Mountour{% block title %}{% endblock %}</title>
+    <style>
+        body { font-family: Arial; }
+        header { margin-bottom: 30px; }
+        nav a { margin-right: 0px; }
+        .flash { padding: 10px; background:#f0f0f0; margin-bottom:10px; }
+        .card { border: 1px solid #ddd; padding:10px; margin-bottom:10px; border-radius:6px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 style="color: white; margin-bottom: 0px;">Mountour</h2>
+        <h3 style="color: white; text-align: center; margin-top: 0px;">Introducing people to the mountains</h2>
+    <nav>
+        <a href="/" class="button-link">Home</a>
+        <a href="/search" class="button-link">Search</a>
+        {% if current_user.is_authenticated %}
+            <a href="/dashboard" class="button-link">Dashboard</a>
+            <a href="/requests" class="button-link">Requests</a>
+            <a href="/logout" class="button-link">Logout</a>
+        {% else %}
+            <a href="/login" class="button-link">Login</a>
+            <a href="/register" class="button-link">Register</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="flash">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
